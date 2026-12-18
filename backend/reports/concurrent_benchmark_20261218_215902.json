@@ -1,0 +1,158 @@
+{
+    "project": "AgentGuard AI",
+    "benchmark_type": "concurrent_local_http",
+    "timestamp_utc": "2026-12-18T16:29:02.484183+00:00",
+    "environment": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+        "base_url": "http://localhost:8001",
+        "timeout_seconds": 15
+    },
+    "methodology": {
+        "concurrency_levels": [
+            10,
+            25,
+            50
+        ],
+        "warmup_requests_per_endpoint_per_level": 20,
+        "measured_requests_per_endpoint_per_level": 300,
+        "endpoints": [
+            "/health",
+            "/health/ready"
+        ]
+    },
+    "results": [
+        {
+            "endpoint": "/health",
+            "concurrency": 10,
+            "measured_requests": 300,
+            "successful_requests": 300,
+            "failed_requests": 0,
+            "error_rate_percent": 0.0,
+            "status_codes": {
+                "200": 300
+            },
+            "latency_ms": {
+                "average": 41.931,
+                "median": 38.319,
+                "p95": 88.644,
+                "p99": 108.869,
+                "minimum": 13.461,
+                "maximum": 131.31
+            },
+            "requests_per_second": 225.23,
+            "measurement_duration_seconds": 1.332,
+            "error_samples": []
+        },
+        {
+            "endpoint": "/health/ready",
+            "concurrency": 10,
+            "measured_requests": 300,
+            "successful_requests": 300,
+            "failed_requests": 0,
+            "error_rate_percent": 0.0,
+            "status_codes": {
+                "200": 300
+            },
+            "latency_ms": {
+                "average": 39.176,
+                "median": 33.489,
+                "p95": 76.359,
+                "p99": 116.94,
+                "minimum": 13.085,
+                "maximum": 252.497
+            },
+            "requests_per_second": 242.19,
+            "measurement_duration_seconds": 1.239,
+            "error_samples": []
+        },
+        {
+            "endpoint": "/health",
+            "concurrency": 25,
+            "measured_requests": 300,
+            "successful_requests": 300,
+            "failed_requests": 0,
+            "error_rate_percent": 0.0,
+            "status_codes": {
+                "200": 300
+            },
+            "latency_ms": {
+                "average": 106.945,
+                "median": 82.271,
+                "p95": 272.626,
+                "p99": 351.609,
+                "minimum": 22.158,
+                "maximum": 474.703
+            },
+            "requests_per_second": 217.74,
+            "measurement_duration_seconds": 1.378,
+            "error_samples": []
+        },
+        {
+            "endpoint": "/health/ready",
+            "concurrency": 25,
+            "measured_requests": 300,
+            "successful_requests": 300,
+            "failed_requests": 0,
+            "error_rate_percent": 0.0,
+            "status_codes": {
+                "200": 300
+            },
+            "latency_ms": {
+                "average": 114.21,
+                "median": 78.793,
+                "p95": 327.438,
+                "p99": 528.132,
+                "minimum": 24.662,
+                "maximum": 660.418
+            },
+            "requests_per_second": 204.66,
+            "measurement_duration_seconds": 1.466,
+            "error_samples": []
+        },
+        {
+            "endpoint": "/health",
+            "concurrency": 50,
+            "measured_requests": 300,
+            "successful_requests": 300,
+            "failed_requests": 0,
+            "error_rate_percent": 0.0,
+            "status_codes": {
+                "200": 300
+            },
+            "latency_ms": {
+                "average": 205.774,
+                "median": 161.376,
+                "p95": 575.273,
+                "p99": 742.633,
+                "minimum": 26.833,
+                "maximum": 854.764
+            },
+            "requests_per_second": 222.66,
+            "measurement_duration_seconds": 1.347,
+            "error_samples": []
+        },
+        {
+            "endpoint": "/health/ready",
+            "concurrency": 50,
+            "measured_requests": 300,
+            "successful_requests": 300,
+            "failed_requests": 0,
+            "error_rate_percent": 0.0,
+            "status_codes": {
+                "200": 300
+            },
+            "latency_ms": {
+                "average": 231.182,
+                "median": 170.811,
+                "p95": 663.019,
+                "p99": 830.905,
+                "minimum": 28.346,
+                "maximum": 1325.533
+            },
+            "requests_per_second": 196.92,
+            "measurement_duration_seconds": 1.523,
+            "error_samples": []
+        }
+    ]
+}

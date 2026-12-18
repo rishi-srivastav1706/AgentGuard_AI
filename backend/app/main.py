@@ -7,19 +7,12 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.v1.router import api_router
 from app.core.config import settings
-from app.db.base import Base
 from app.db.session import engine
-from app import models  # noqa: F401
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Development convenience only.
-    # Production schema management will use Alembic migrations.
-    Base.metadata.create_all(bind=engine)
-
     yield
-
     engine.dispose()
 
 
@@ -27,8 +20,8 @@ app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     description=(
-        "AI application reliability, telemetry, "
-        "incident detection and investigation platform."
+        "AI Security Gateway, multi-agent orchestration "
+        "and AI observability platform."
     ),
     lifespan=lifespan,
 )

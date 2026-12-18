@@ -6,12 +6,19 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
+# Install backend dependencies.
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Copy application source code.
 COPY ./app ./app
+
+# Copy Alembic migration configuration and migration scripts.
+COPY ./alembic.ini ./alembic.ini
+COPY ./alembic ./alembic
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Apply database migrations before starting FastAPI.
+CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]

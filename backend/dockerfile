@@ -18,6 +18,9 @@ COPY ./app ./app
 COPY ./alembic.ini ./alembic.ini
 COPY ./alembic ./alembic
 
+# Copy automated backend tests.
+COPY ./tests ./tests
+
 EXPOSE 8000
 
 # Apply database migrations before starting FastAPI.
